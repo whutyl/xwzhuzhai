@@ -406,9 +406,15 @@ def build_outputs(results, raw_count, sstp_count, source):
     }
     return data
 
+_owner, _, _repo = os.environ.get("GITHUB_REPOSITORY", "").partition("/")
+SITE_BASE = (os.environ.get("SITE_BASE") or "").rstrip("/") or (
+    f"https://{_owner}.github.io/{_repo}" if _owner and _repo
+    else "https://OWNER.github.io/REPO")
 
-CHAIN_URL = os.environ.get("CHAIN_URL", "https://jerylihub.github.io/gate/chains.txt")
 
+CHAIN_URL = os.environ.get("CHAIN_URL", SITE_BASE + "/chains.txt")
+HOSTS_URL = os.environ.get("HOSTS_URL", SITE_BASE + "/hosts.txt")
+SUB_URL   = os.environ.get("SUB_URL",   SITE_BASE + "/sub.txt")
 
 def build_chains_text(data):
     """生成 edgetunnel 链式代理清单: 按国家分组, 每国编号固定, 住宅优先, 延迟升序。
