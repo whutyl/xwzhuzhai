@@ -496,7 +496,6 @@ EDGE_HOSTS = [
     if h.strip()
 ]
 
-HOSTS_URL = os.environ.get("HOSTS_URL", "https://jerylihub.github.io/gate/hosts.txt")
 
 
 def build_hosts_text(data):
@@ -550,7 +549,6 @@ def build_hosts_text(data):
 EDT_UUID = os.environ.get("EDT_UUID", "8f39ad3a-5c29-40d6-8d37-3d92280e1ac9")
 EDT_DOMAIN = os.environ.get("EDT_DOMAIN", "edt.yltkj.ggff.net")
 EDT_FINGERPRINT = os.environ.get("EDT_FINGERPRINT", "chrome")
-SUB_URL = os.environ.get("SUB_URL", "https://jerylihub.github.io/gate/sub.txt")
 
 
 def _b64_secret_encode(plaintext, secret):
